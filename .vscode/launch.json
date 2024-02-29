@@ -17,7 +17,7 @@
                 "run",
                 "--no-debugger",
                 "--no-reload",
-                //"--cert=adhoc",
+                "--cert=adhoc",
                 "-p 5001"
             ],
             "jinja": true,

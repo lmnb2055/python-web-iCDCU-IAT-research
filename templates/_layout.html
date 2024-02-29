@@ -1,0 +1,82 @@
+{% extends "_base.html" %}
+
+{% block body %}
+    <header class="p-3 mb-3 border-bottom">
+    <div class="container-fluid">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+        <a href="https://www.cincinnatichildrens.org" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none" target="_blank">
+            <img src="{{ url_for('static', filename='images/cchmc_logo.png') }}" height="45" />
+        </a>
+        <a href="/index" class="mb-2 mb-lg-0 text-decoration-none">
+            <span style="font-size:20px;padding:10px 40px 10px 10px;color:#D54070;">
+                Heart Institute Research Core (HIRC) Connect
+            </span>
+        </a>
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+            <li><a href="/search/intake" class="nav-link px-2 {{ 'link-dark' if pagename=='search_intake' else 'link-secondary' }}" style="{{ 'font-weight: bold' if pagename=='search_intake' else 'font-weight: regular'}}" onClick="jQuery.blockUI();">Intake List</a></li>
+            <li><a href="/search/project" class="nav-link px-2 {{ 'link-dark' if pagename=='search_project' else 'link-secondary' }}" style="{{ 'font-weight: bold' if pagename=='search_project' else 'font-weight: regular'}}" onClick="jQuery.blockUI();">Project List</a></li>
+            <li><a href="/search/user" class="nav-link px-2 {{ 'link-dark' if pagename=='search_user' else 'link-secondary' }}" style="{{ 'font-weight: bold' if pagename=='search_user' else 'font-weight: regular'}}">User</a></li>
+            <!--<li><a href="#" class="nav-link px-2 link-secondary">Export</a></li>
+            <li><a href="#" class="nav-link px-2 link-dark">Staff</a></li>-->
+        </ul>
+        <div class="dropdown text-end p-2">
+            <a href="#" class="d-block link-dark text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>Login as: {{ user["preferred_name"] }} (<span id="user_role">{{ user["role"] }}</span>)</span>
+            </a>
+            <ul class="p-2 dropdown-menu text-small" aria-labelledby="dropdownUser1">
+                <li>{{ user["preferred_username"] }}</li>
+                <li><a class="dropdown-item" href="/user/profile/{{ user['preferred_username'] }}">Profile</a></li>
+                <!--<li><a class="dropdown-item" href="#">Settings</a></li>-->
+                {% if user["role"]=='Admin' %}
+                <li><hr class="dropdown-divider">Admin Only</li>
+                    <li><a class="dropdown-item" href="/review">Review</a></li>
+                    <li><a class="dropdown-item" href="/email">Email</a></li>
+                    <li><a class="dropdown-item" href="/export">Export</a></li>
+                {% endif %}
+                {% if user['is_backdoor']=='1' %}
+                    <li><hr class="dropdown-divider">Dev Team Only</li>
+                    <li><a class="dropdown-item" href="/data_download">Download Data Files</a></li>    
+                    <li><a class="dropdown-item" href="{{ url_for('static', filename='data/hirc_connect.db') }}">Download SQLite DB</a></li>    
+                    <li><a class="dropdown-item" href="/backdoor" >Backdoor Access</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/logout?login_type={{ user["login_type"] }}">Sign out</a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+    </header>
+    <main class="p-3 mb-3">
+        <div class="container-fluid">
+        {% block content %}{% endblock %}
+        </div>
+        <div class="modal fade" id="layout_modal" tabindex="-1" aria-labelledby="layout_modal_label" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <form id="layout_modal_form" class="needs-validation" method="POST" action="" novalidate>
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="layout_modal_header">
+                                <!-- header to be generated dynamicallt -->
+                            </h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row mb-5">
+                                <div class="col-12" id="layout_modal_body">
+                                    <!-- body to be generated dynamically by javascript -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="border-top footer text-muted">
+        <div class="container-fluid" style="padding: 0 40px">
+            &copy; 2021 - Heart Institute | Cincinnati Children's Hospital Medical Center
+        </div>
+    </footer>
+{% endblock %}

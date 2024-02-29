@@ -1,6 +1,6 @@
 import sqlite3
 import json
-from flask import Flask
+from flask import Flask,request,render_template
 
 app = Flask(__name__)
 
@@ -37,3 +37,12 @@ def survey():
         res.append([qId,qTp,qDesc,res2])
     conn.close()
     return json.dumps(res,indent=1)
+
+@app.route('/main/<int:iatID>', methods=['GET', 'POST'])
+def main(iatID):
+    if request.method=='GET':
+        return render_template('main.html',pagename='main',iatID=iatID,result_data=[])
+
+if __name__ == '__main__':
+    app.run(debug=True)
+    
