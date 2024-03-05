@@ -1,11 +1,33 @@
 {% extends "_base.html" %}
 
 {% block body %}
+    <div class="container">
+        <form method="post" action="/survey">
+            <input type="hidden" name="q_len" value="{{ res|length }}">
+            {% for row in res %}
+                <div class="row mb-2">
+                    <div class="col-12">
+                        {% if row[1]=='categorical' or row[1]=='range' %}
+                            <label for="q_{{ row[0] }}" class="form-label">{{ row[2] }}</label>
+                            <select class="form-select form-select-lg mb-3" name="q_{{ row[0] }}" id="q_{{ row[0] }}">
+                                <option hidden selected>Choose a value</option>
+                                {% for opt in row[3] %}
+                                    <option value="{{ opt[0] }}">{{ opt[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            {{ row }}
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+            <input type="submit" value="Submit"/>
+        </form>
+        <hr/>
+        <p>{{ res }}</p>
+    </div>
+        
+{% endblock %}
 
 
 
-{% end block%}
-
-
-
-{{ q.desc }}
