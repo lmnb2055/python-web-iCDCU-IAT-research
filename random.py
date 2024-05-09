@@ -3,6 +3,7 @@ import random2
 import datetime
 
 
+
 ### randomization plan, 1st catg, 2nd catg, total items to show
 rounds = [
     [1, 2, 3],

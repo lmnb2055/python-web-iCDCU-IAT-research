@@ -1,6 +1,6 @@
-{% extends "_base.html" %}
+{% extends "_layout.html" %}
 
-{% block body %}
+{% block content %}
     <div class="container">
         <form method="post" action="/survey">
             <input type="hidden" name="q_len" value="{{ res|length }}">
@@ -25,8 +25,7 @@
         </form>
         <hr/>
         <p>{{ res }}</p>
-    </div>
-        
+    </div> 
 {% endblock %}
 
 
