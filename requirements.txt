@@ -5,4 +5,4 @@ numpy==1.23.4
 pyOpenSSL==24.0.0
 pandas==1.5.1
 openpyxl==3.1.2
-Werkzeug>=2.2.0
+Werkzeug==2.2.2
