@@ -1,0 +1,12 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+    <div class="container alert alert-secondary">
+        <h3>Preliminary Information</h3>
+        <p>On the next page, you'll be asked to select an Implicit Association Test (IAT) from a list of possible topics. We'll also ask you (optionally) to report your attitudes or beliefs about these topics and give you some information about yourself. We ask these questions because the IAT can be more valuable if you also describe your own self-understanding of the attitude or stereotype that the IAT measures. We would also like to compare differences between people and groups.</p>
+        <p>On the IAT, you may find it easier to pair certain attributes with one group of people compared to another. Your IAT results may depart from your personal beliefs.</p>
+        <p><b>Age Restrictions:</b> You must be 18 years of age or older to participate.</p>
+        <p><b>I am aware of the possibility of encountering interpretations of my IAT test performance with which I may not agree. Knowing this, <a href="{{ url_for('test') }}">I wish to proceed</a></b></p>
+    </div>
+
+{% endblock %}

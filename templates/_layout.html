@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+
+{% block body %}
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand px-3" href="/home">Implicit Association Test for Healthcare Professionals (IAT-HP)<span class="badge badge-secondary"></span></a>
+            <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="{{ url_for('survey') }}">Take a Test</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if pagename=='training' }}" id="nav_training" href="/training/0">Training</a>
+                    </li>
+                    {% if not username %}
+                        <li class="nav-item">
+                            <a class="nav-link {{ 'active' if pagename=='login' }}" id="nav_survey" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="javascript:void(0)">Login as: {{ username }} ({{ remoteAddr }})</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="nav_survey" href="{{ url_for('logout') }}">Logout</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main id="main" role="main" class="jumbotron justify-content-center" style="margin-top:5%;">
+        {% block content %}{% endblock %}
+    </main>
+{% endblock %}

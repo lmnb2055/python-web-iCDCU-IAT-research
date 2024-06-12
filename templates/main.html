@@ -1,0 +1,22 @@
+{% extends "_base.html" %}
+
+{% block body %}
+    <h1>Main Test #{{ iatID }}</h1>
+
+    <form method="post" action="/main/{{ iatID }}">
+        {% for data in result_data %}
+            <h2>Round {{ data.round_number }}</h2>
+            <p>
+                Item ID: {{ data.itemID }}<br>
+                Category ID: {{ data.itemCatgID }}<br>
+                Description: {{ data.itemDesc }}<br>
+                
+                User Input: <input type="text" name="user_input_{{ data.itemID }}" required class="user-input" data-correct-answer="{{ data.answer }}">
+
+                <div id="feedback_{{ data.itemID }}" style="color: red; font-size: 80px; display: none;">X</div>
+
+                Total Time: {{ data.total_time }}
+            </p>
+        {% endfor %}
+    </form>
+{% endblock %}

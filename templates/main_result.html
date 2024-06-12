@@ -1,0 +1,27 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Test Results</title>
+</head>
+<body>
+    <h1>Main Test Results #{{ iatID }}</h1>
+    
+    {% for data in result_data %}
+        <h2>Round {{ data.round_number }}</h2>
+        <p>
+            Item ID: {{ data.itemID }}<br>
+            Category ID: {{ data.itemCatgID }}<br>
+            Description: {{ data.itemDesc }}<br>
+            Answer: {{ data.answer }}<br>
+            User Input: {{ data.userInput }}<br>
+            Is Correct: {{ data.is_correct }}<br>
+            Total Time: {{ data.total_time }}
+        </p>
+    {% endfor }
+
+</body>
+</html>
