@@ -1,0 +1,37 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<div class="container" style="width:50%">
+    <input type="hidden" id="res" value="{{ res }}"/>
+    <input type="hidden" id="item_length" value="{{ res['item_odr']|length }}"/>
+    <div class="row mb-4">
+        <div class="col-3">
+            <h4>Press <b>E</b> for <h4>Career</h4></h6>
+        </div>
+        <div class="col-6"></div>
+        <div class="col-3">
+            <h6>Press <b>I</b> for <h4>Family</h4></h6>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h5>Item <span id="item_current">1</span> of {{ res['item_odr']|length }} | Step {{ step }} of 7 </h5>
+        </div>
+    </div>
+    {% for itemId in res['item_odr'] %}
+        <div class="text-center item_div {{ 'd-none' if loop.index>1 }}" id="item_div_{{ loop.index }}">
+            <input hidden id="item_{{ itemId }}_answer" value="{{ 'E' if res.round[0]==res.item_list[itemId][0] else 'I' }}">
+            <h1 id="item_{{ itemId }}" class="item">{{ res.item_list[itemId][2] }}</h1>
+            <h1 id="item_{{ itemId }}_true" class="d-none"><i class="bi-check-lg text-success"></i></h1>
+            <h1 id="item_{{ itemId }}_false" class="d-none"><i class="bi-x-lg text-danger"></i></h1>
+        </div>
+    {% endfor %}
+    <div class="row m-4 d-none" id="item_div_continue">
+        <div class="col text-center">
+            <!--<a href="/training/{{ step|int + 1 }}" class="btn btn-primary">Continue</a>-->
+            <a href="/home" class="btn btn-primary">Finished</a>
+        </div>
+    </div>
+</div>
+<script>random_set(); detect_EI(); </script>
+{% endblock %}

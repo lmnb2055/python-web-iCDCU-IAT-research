@@ -7,14 +7,17 @@
             {% for row in res %}
                 <div class="row mb-2">
                     <div class="col-12">
-                        {% if row[1]=='categorical' or row[1]=='range' %}
-                            <label for="q_{{ row[0] }}" class="form-label">{{ row[2] }}</label>
-                            <select class="form-select form-select-lg mb-3" name="q_{{ row[0] }}" id="q_{{ row[0] }}">
+                        {% if row[1] in ['categorical','range'] %}
+                            <label for="q_{{ row[0] }}" class="form-label">{{ row[2] }}</label><span class="mx-1 text-danger">*</span>
+                            <select class="form-select form-select-lg mb-3" name="q_{{ row[0] }}" id="q_{{ row[0] }}" required>
                                 <option hidden selected>Choose a value</option>
                                 {% for opt in row[3] %}
                                     <option value="{{ opt[0] }}">{{ opt[1] }}</option>
                                 {% endfor %}
                             </select>
+                        {% elif row[1]=='text' %}
+                            <label for="q_{{ row[0] }}" class="form-label">{{ row[2] }}</label><span class="mx-1 text-danger">*</span>
+                            <input class="form-control mb-3" name="q_{{ row[0] }}" id="q_{{ row[0] }}" value="" placeholder="Enter a value" required>
                         {% else %}
                             {{ row }}
                         {% endif %}
@@ -24,7 +27,7 @@
             <input type="submit" value="Submit"/>
         </form>
         <hr/>
-        <p>{{ res }}</p>
+        <p class="d-none">{{ res }}</p>
     </div> 
 {% endblock %}
 

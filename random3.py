@@ -1,5 +1,5 @@
 import sqlite3
-import random2
+import random
 import datetime
 
 
@@ -15,10 +15,12 @@ rounds = [
     #[3-2, 4-1, 3]
 ]
 
+dbConn = './static/data/analysis.db'
+
 def main(iatID):
     print('Select IAT Test #%s, including:' % (iatID))
     ###
-    conn = sqlite3.connect('/Users/riva5/OneDrive/文件/GitHub/202308_IAT-1/static/data/analysis.db')
+    conn = sqlite3.connect(dbConn)
     cur = conn.cursor()
     ###
     sql = 'SELECT * FROM z_test_catg WHERE iat_id=%s' % iatID
@@ -28,16 +30,14 @@ def main(iatID):
     for row in data:
         print(row[1],row[2])
         catgIDs[row[1]] = row[2]
-
-    
     ###
-    conn_output = sqlite3.connect('/Users/riva5/OneDrive/文件/GitHub/202308_IAT-1/static/data/analysis.db')
+    conn_output = sqlite3.connect(dbConn)
     cur_output = conn_output.cursor()
-
+    ###
     for i in range(0,len(rounds)):
-        print("ROUND %s: " % (i+1))
         round = rounds[i]
         itemLimit = round[2]
+        print("ROUND %s (limit %s keywords): " % ((i+1),itemLimit))
         ###
         itemList = {}
         itemIDs = []
@@ -49,7 +49,7 @@ def main(iatID):
                 itemList[row[0]] = row[1:]
                 itemIDs.append(row[0])
         print(itemList)
-        random2.shuffle(itemIDs)
+        random.shuffle(itemIDs)
         print(itemIDs)
         for itemID in itemIDs:
             #print(itemID,itemList[itemID])
@@ -63,14 +63,12 @@ def main(iatID):
                 userInput = input('Enter E (%s) I (%s): ' % (catgIDs[round[0]], catgIDs[round[1]]))
                 userInput = userInput.upper()
             endTime = datetime.datetime.now()
-            
-            
+            ###
             input_recorded = False  # Flag to track if input has been recorded for this trial
             while not input_recorded:
                 time = endTime - startTime
                 # Define the SQL query to insert values into the table
-                sql_insert = '''INSERT INTO test_input (round_id, item_id, catg_id, item_desc, ans, correct, timestamp)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)'''
+                sql_insert = "INSERT INTO test_input (round_id, item_id, catg_id, item_desc, ans, correct, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?) "
                 # transfer the boolean value to the text value to insert into sql database
                 correct_value = '1' if userInput == answer else '0'
                 # transfer the time format to insert the time into sql database
@@ -81,10 +79,8 @@ def main(iatID):
                 cur_output.execute(sql_insert, values)
                 conn_output.commit()
                 print((i+1),itemID,itemCatgID,itemDesc,answer,userInput==answer,time) # just print the first input time spent to see if the error latency for penalty needed
-
                 input_recorded = True
-
-            
+                ###            
                 if userInput != answer:
                     total_time = datetime.datetime.now() - startTime  # Initialize total_time including error time
                     while userInput != answer:

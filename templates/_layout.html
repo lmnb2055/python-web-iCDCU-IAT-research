@@ -10,7 +10,10 @@
             <div class="navbar-collapse collapse" id="navbarCollapse">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="{{ url_for('survey') }}">Test</a>
+                        <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="{{ url_for('survey') }}">Take a Test</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if pagename=='training' }}" id="nav_training" href="/training/0">Training</a>
                     </li>
                     {% if not username %}
                         <li class="nav-item">
