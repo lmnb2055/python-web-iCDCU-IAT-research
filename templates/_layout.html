@@ -3,35 +3,49 @@
 {% block body %}
     <header class="header">
         <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-            <a class="navbar-brand px-3" href="/home">Implicit Association Test for Healthcare Professionals (IAT-HP)<span class="badge badge-secondary"></span></a>
+            <a class="navbar-brand px-3" href="/home/{{ multilang['lang_code'] }}">{{ multilang['app_home'] }}<span class="badge badge-secondary"></span></a>
             <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="navbar-collapse collapse" id="navbarCollapse">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="{{ url_for('survey') }}">Take a Test</a>
+                        <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="/survey/{{ multilang['lang_code'] }}">{{ multilang['nav_survey'] }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if pagename=='training' }}" id="nav_training" href="/training/0">Training</a>
+                        <a class="nav-link {{ 'active' if pagename=='training' }}" id="nav_training" href="/training/0/{{ multilang['lang_code'] }}">{{ multilang['nav_training'] }}</a>
                     </li>
                     {% if not username %}
                         <li class="nav-item">
-                            <a class="nav-link {{ 'active' if pagename=='login' }}" id="nav_survey" href="{{ url_for('login') }}">Login</a>
+                            <a class="nav-link {{ 'active' if pagename=='login' }}" id="nav_survey" href="/login/{{ multilang['lang_code'] }}">{{ multilang['nav_login'] }}</a>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="javascript:void(0)">Login as: {{ username }} ({{ remoteAddr }})</a>
+                            <a class="nav-link" href="javascript:void(0)">{{ multilang['nav_login_as'] }}: {{ username }} ({{ remoteAddr }})</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" id="nav_survey" href="{{ url_for('logout') }}">Logout</a>
+                            <a class="nav-link" id="nav_survey" href="/logout/{{ multilang['lang_code'] }}">{{ multilang['nav_logout'] }}</a>
                         </li>
                     {% endif %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          {{ multilang['nav_language'] }} ({{ multilang['lang_desc'] }})
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="/home/EN">English (EN)</a></li>
+                            <li><a class="dropdown-item" href="/home/FR">Français (FR)</a></li>
+                            <!--
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            -->
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </nav>
     </header>
     <main id="main" role="main" class="jumbotron justify-content-center" style="margin-top:5%;">
+        <input type="hidden" id="lang_code" value="{{ multilang['lang_code'] }}"/>
         {% block content %}{% endblock %}
     </main>
 {% endblock %}

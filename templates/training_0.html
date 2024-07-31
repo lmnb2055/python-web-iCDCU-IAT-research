@@ -4,41 +4,33 @@
     <div class="container">
         <div class="row mb-4">
             <div class="col p-2 bg-info text-white">
-                <h4>Implicit Association Test Training (Career versus Gender)</h4>
+                <h4>{{ multilang['training_title'] }} ({{ iat_desc }})</h4>
             </div>
         </div>
         <div class="row mb-4">
             <div class="col">
-                <h5>You will use the 'E' and 'I' computer keys to categorize items into groups as fast as you can. These are the four groups and the items that belong to each:</h3>
+                <h5>{{ multilang['training_desc'] }}</h3>
             </div>
         </div>
         <div class="row">
             <table class="table table-bordered">
-                <tbody><tr class="bg-light">
-                    <th>Category</th>
-                    <th>Items</th>
-                </tr>
-                <tr>
-                    <th>Male</th>
-                    <td>Ben, Paul, Daniel, John, Jeffrey</td>
-                </tr>
-                <tr>
-                    <th>Female</th>
-                    <td>Rebecca, Michelle, Emily, Julia, Anna</td>
-                </tr>
-                <tr>
-                    <th>Career</th>
-                    <td>Career, Corporation, Salary, Office, Professional, Management, Business</td>
-                </tr>
-                <tr>
-                    <th>Family</th>
-                    <td>Wedding, Marriage, Parents, Relatives, Family, Home, Children</td>
-                </tr>    
-            </tbody></table>
+                <tbody>
+                    <tr class="bg-light">
+                        <th>{{ multilang['training_catg'] }}</th>
+                        <th>{{ multilang['training_item'] }}</th>
+                    </tr>
+                    {% for row in res %}
+                        <tr>
+                            <th>{{ row[0] }}</th>
+                            <td>{{ row[1] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
         <div class="row mb-4">
             <div class="col text-center">
-                <a href="/training/1" class="btn btn-primary">Continue</a>
+                <a href="/training/1" class="btn btn-primary">{{ multilang['training_cont'] }}</a>
             </div>
         </div>
     </div>
