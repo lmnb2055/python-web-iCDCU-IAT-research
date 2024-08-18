@@ -2,7 +2,7 @@
 
 {% block content %}
     <div class="container">
-        <form method="post" action="/survey">
+        <form method="post" action="/survey/{{ multilang['lang_code'] }}">
             <input type="hidden" name="q_len" value="{{ res|length }}">
             {% for row in res %}
                 <div class="row mb-2">
