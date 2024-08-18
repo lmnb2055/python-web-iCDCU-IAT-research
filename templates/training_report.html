@@ -1,0 +1,33 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<div class="container" style="width:80%">
+    <div class="text-center">
+        <h3>{{ multilang['training_report_title'] }}: {{ iat_desc }}<span style="padding-left:10px;font-size:50%">(<span>{{ test_id }})</span></h3>
+        <br/>
+        <table class="table table-bordered table-stripped">
+            <thead>
+                <tr><th>{{ multilang['training_report_header'].replace('|','</th><th>')|safe }}</th></tr>
+            </thead>
+            <tbody>
+                {% for row in res %}
+                    <tr>
+                        <td>{{ row['round_id'] }}</td>
+                        <td>{{ row['catg_desc'] }}</td>
+                        <td>{{ row['item_desc'] }}</td>
+                        <td>{{ row['keystroke'] }}</td>
+                        <td>{{ row['answer'] }}</td>
+                        <td>{{ row['correct'] }}</td>
+                        <td>{{ row['user_id'] }}</td>
+                        <td>{{ row['time_start'] }}</td>
+                        <td>{{ row['time_end'] }}</td>
+                        <td>{{ row['time_dur'] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br/>
+        <a class="btn btn-primary" href="/training/0/{{ multilang['lang_code'] }}">Take the training again</a>
+    </div>
+</div>
+{% endblock %}
