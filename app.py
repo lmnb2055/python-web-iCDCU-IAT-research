@@ -8,24 +8,14 @@ import uuid
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
 
-rounds_train = [
-    ['1', '2', 5],
-    ['3', '4', 5]
-    #[3-1, 4-2, 3],
-    #[3-1, 4-2, 3],
-    #['2', '1', 3],
-    #[3-2, 4-1, 3],
-    #[3-2, 4-1, 3]
-]
-
 rounds_test = [
     ['1', '2', 3],
     ['3', '4', 3],
-    [3-1, 4-2, 3],
-    [3-1, 4-2, 3],
-    ['2', '1', 3],
-    [3-2, 4-1, 3],
-    [3-2, 4-1, 3]
+    #[3-1, 4-2, 3],
+    #[3-1, 4-2, 3],
+    ['2', '1', 3]
+    #[3-2, 4-1, 3],
+    #[3-2, 4-1, 3]
 ]
 
 dbConn = './static/data/analysis.db'
@@ -33,14 +23,16 @@ dbConn = './static/data/analysis.db'
 # Login route
 @app.route('/login', methods=['GET', 'POST'])
 @app.route('/login/<lang_code>', methods=['GET', 'POST'])
-def login(lang_code='EN'):
+def login(lang_code=None):
     if request.method == 'GET':
         if session!=None and session.get('username'):
             return redirect(url_for('index',lang_code=lang_code))
         else:
-            return render_template('login.html',pagename='login',multilang=multilang(lang_code))
+            if not lang_code:
+                lang_code = users[username][1]
+            return render_template('login.html',pagename='login',lang_code=lang_code,multilang=multilang(lang_code))
     elif request.method == 'POST':
-        username = request.form['username']
+        username = request.form['username'].upper()
         password = request.form['password']
         print('username,password:',username,username)
         users = get_users()
@@ -69,14 +61,7 @@ def logout(lang_code='EN'):
 def home(lang_code='EN'):
     if 'lang_code' not in session:
         session['lang_code'] = lang_code
-    return render_template('home.html',pagename='home',multilang=multilang(lang_code))
-
-@app.route('/test')
-@app.route('/test/<lang_code>')
-def test(lang_code='EN'):
-    session['username'] = 'test' 
-    return redirect(url_for('survey',lang_code=lang_code))
-
+    return render_template('home.html',pagename='home',lang_code=lang_code,multilang=multilang(lang_code))
 
 @app.route('/index')
 @app.route('/index/<lang_code>')
@@ -124,7 +109,7 @@ def survey(lang_code='EN'):
                 res.append([qId,qTp,qDesc,res2])
             conn.close()
             ###
-            return render_template('survey.html',pagename='survey',multilang=multilang(lang_code),username=username,remoteAddr=request.remote_addr,res=res)
+            return render_template('survey.html',pagename='survey',lang_code=lang_code,multilang=multilang(lang_code),username=username,remoteAddr=request.remote_addr,res=res)
         ### POST
         else:
             ###
@@ -140,11 +125,12 @@ def survey(lang_code='EN'):
                 cur.execute(sql)
             conn.commit()
             conn.close()
-            return Response(f"<script>alert('your responses have been recorded! Next, you will take a mock implicit association test. ');window.location.href='/training/0/{lang_code}';</script>")
+            #return Response(f"<script>alert('your responses have been recorded! Next, you will take an implicit association test. ');window.location.href='/test/0/{lang_code}';</script>")
+            return Response(f"<script>window.location.href='/test/0/{lang_code}';</script>")
 
-@app.route('/training/<int:step>', methods=['GET', 'POST'])
-@app.route('/training/<int:step>/<lang_code>', methods=['GET', 'POST'])
-def training(step=0,lang_code='EN'):
+@app.route('/test/<int:step>', methods=['GET', 'POST'])
+@app.route('/test/<int:step>/<lang_code>', methods=['GET', 'POST'])
+def test(step=0,lang_code='EN'):
     print('step',step)
     username = session.get('username') if session!=None and 'username' in session else 'anonymous'
     ### GET
@@ -178,7 +164,7 @@ def training(step=0,lang_code='EN'):
                     iatDesc = row[-1]
             cur.close()
             conn.close()
-            pagename = 'training_0'
+            pagename = 'test_0'
         else:
             if step==1:
                 test_id = uuid.uuid4()
@@ -186,9 +172,9 @@ def training(step=0,lang_code='EN'):
             else:
                 test_id = session['test_id'] if session!=None and 'test_id' in session else uuid.uuid4()
             res = random_set(iatID,step)
-            pagename = 'training_%s' % res['view_type']
+            pagename = 'test_%s' % res['view_type']
         print(res)    
-        return render_template('%s.html' % pagename,pagename=pagename,multilang=multilang(lang_code),username=username,remoteAddr=request.remote_addr,iat_id=iatID,iat_desc=iatDesc,test_id=test_id,step=step,round_tot=len(rounds_train),res=res)
+        return render_template('%s.html' % pagename,pagename=pagename,lang_code=lang_code,multilang=multilang(lang_code),username=username,remoteAddr=request.remote_addr,iat_id=iatID,iat_desc=iatDesc,test_id=test_id,step=step,round_tot=len(rounds_test),res=res)
     ### POST
     else:
         data = request.get_json()
@@ -217,9 +203,9 @@ def training(step=0,lang_code='EN'):
         conn.close()
         return json.dumps({})
     
-@app.route('/training/report/<test_id>', methods=['GET'])
-@app.route('/training/report/<test_id>/<lang_code>', methods=['GET'])
-def training_report(test_id=None,lang_code='EN'):
+@app.route('/test/report/<test_id>', methods=['GET'])
+@app.route('/test/report/<test_id>/<lang_code>', methods=['GET'])
+def test_report(test_id=None,lang_code='EN'):
     if test_id!=None:
         ###
         conn = sqlite3.connect(dbConn)
@@ -237,7 +223,7 @@ def training_report(test_id=None,lang_code='EN'):
         cur.close()
         conn.commit()
         conn.close()
-        return render_template('training_report.html',pagename='training_report',multilang=multilang(lang_code),test_id=test_id,iat_id=iat_id,iat_desc=iat_desc,res=res)
+        return render_template('test_report.html',pagename='test_report',lang_code=lang_code,multilang=multilang(lang_code),test_id=test_id,iat_id=iat_id,iat_desc=iat_desc,res=res)
 
 ####################
 ### functions
@@ -292,7 +278,7 @@ def random_set(iatID,step):
     conn = sqlite3.connect(dbConn)
     cur = conn.cursor()
     ###
-    round = rounds_train[i]
+    round = rounds_test[i]
     #print('round',round)
     ###
     sql = f"SELECT catg_id,catg_desc FROM z_test_catg WHERE iat_id={iatID}"

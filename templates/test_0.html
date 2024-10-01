@@ -4,20 +4,20 @@
     <div class="container">
         <div class="row mb-4">
             <div class="col p-2 bg-info text-white">
-                <h4>{{ multilang['training_title'] }} ({{ iat_desc }})</h4>
+                <h4>{{ multilang['test_title'] }} ({{ iat_desc }})</h4>
             </div>
         </div>
         <div class="row mb-4">
             <div class="col">
-                <h5>{{ multilang['training_desc'] }}</h3>
+                <h5>{{ multilang['test_desc'] }}</h3>
             </div>
         </div>
         <div class="row">
             <table class="table table-bordered">
                 <tbody>
                     <tr class="bg-light">
-                        <th>{{ multilang['training_catg'] }}</th>
-                        <th>{{ multilang['training_item'] }}</th>
+                        <th>{{ multilang['test_catg'] }}</th>
+                        <th>{{ multilang['test_item'] }}</th>
                     </tr>
                     {% for row in res %}
                         <tr>
@@ -30,7 +30,7 @@
         </div>
         <div class="row mb-4">
             <div class="col text-center">
-                <a href="/training/1/{{ multilang['lang_code'] }}" class="btn btn-primary">{{ multilang['training_cont'] }}</a>
+                <a href="/test/1/{{ multilang['lang_code'] }}" class="btn btn-primary">{{ multilang['test_cont'] }}</a>
             </div>
         </div>
     </div>

@@ -9,37 +9,36 @@
             </button>
             <div class="navbar-collapse collapse" id="navbarCollapse">
                 <ul class="navbar-nav mr-auto">
+                    <!--
                     <li class="nav-item">
                         <a class="nav-link {{ 'active' if pagename=='survey' }}" id="nav_survey" href="/survey/{{ multilang['lang_code'] }}">{{ multilang['nav_survey'] }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if pagename=='training' }}" id="nav_training" href="/training/0/{{ multilang['lang_code'] }}">{{ multilang['nav_training'] }}</a>
+                        <a class="nav-link {{ 'active' if pagename=='test' }}" id="nav_test" href="/test/0/{{ multilang['lang_code'] }}">{{ multilang['nav_test'] }}</a>
                     </li>
+                    -->
                     {% if not username %}
                         <li class="nav-item">
                             <a class="nav-link {{ 'active' if pagename=='login' }}" id="nav_survey" href="/login/{{ multilang['lang_code'] }}">{{ multilang['nav_login'] }}</a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                              {{ multilang['nav_language'] }} ({{ multilang['lang_desc'] }})
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="/home/EN">English (EN)</a></li>
+                                <li><a class="dropdown-item" href="/home/FR">Français (FR)</a></li>
+                            </ul>
+                        </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="javascript:void(0)">{{ multilang['nav_login_as'] }}: {{ username }} ({{ remoteAddr }})</a>
+                            <a class="nav-link" href="javascript:void(0)">{{ multilang['nav_login_as'] }}: {{ username }} ({{ lang_code }})</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" id="nav_survey" href="/logout/{{ multilang['lang_code'] }}">{{ multilang['nav_logout'] }}</a>
                         </li>
                     {% endif %}
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          {{ multilang['nav_language'] }} ({{ multilang['lang_desc'] }})
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="/home/EN">English (EN)</a></li>
-                            <li><a class="dropdown-item" href="/home/FR">Français (FR)</a></li>
-                            <!--
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                            -->
-                        </ul>
-                    </li>
+                    
                 </ul>
             </div>
         </nav>

@@ -3,11 +3,11 @@
 {% block content %}
 <div class="container" style="width:80%">
     <div class="text-center">
-        <h3>{{ multilang['training_report_title'] }}: {{ iat_desc }}<span style="padding-left:10px;font-size:50%">(<span>{{ test_id }})</span></h3>
+        <h3>{{ multilang['test_report_title'] }}: {{ iat_desc }}<span style="padding-left:10px;font-size:50%">(<span>{{ test_id }})</span></h3>
         <br/>
         <table class="table table-bordered table-stripped">
             <thead>
-                <tr><th>{{ multilang['training_report_header'].replace('|','</th><th>')|safe }}</th></tr>
+                <tr><th>{{ multilang['test_report_header'].replace('|','</th><th>')|safe }}</th></tr>
             </thead>
             <tbody>
                 {% for row in res %}
@@ -27,7 +27,7 @@
             </tbody>
         </table>
         <br/>
-        <a class="btn btn-primary" href="/training/0/{{ multilang['lang_code'] }}">Take the training again</a>
+        <a class="btn btn-primary" href="/test/0/{{ multilang['lang_code'] }}">Take another test.</a>
     </div>
 </div>
 {% endblock %}
