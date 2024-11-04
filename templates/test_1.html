@@ -11,21 +11,53 @@
     <div class="row mb-4">
         <div class="col-4 text-end">
             <h6>{{ multilang['test_left'].replace(' E ',' <span style="font-size:200%">E</span> ')|safe }}</h6>
-            <h2 id="catg_desc_E" class="text-{{ 'success' if step==1 or step==3 else 'primary' }}">{{ res['round_desc'][0] }}</h2>
+            {% if '-' in res['round_desc'][0] %}
+            <span class="d-none" id="catg_desc_E">{{ res['round_desc'][0] }}</span>
+                <h2 id="catg_desc_E_1" class="text-primary }}">{{ res['round_desc'][0].split('-')[0] }}</h2>
+                <h2 id="" class="mx-4">or</h2>
+                <h2 id="catg_desc_E_2" class="text-success">{{ res['round_desc'][0].split('-')[1] }}</h2>
+            {% else %}
+                <h2 id="catg_desc_E" class="text-{{ 'primary' if step==2 else 'success' }}">{{ res['round_desc'][0] }}</h2>
+            {% endif %}
             <input type="hidden" id="catg_id_E" value="{{ res['round'][0] }}">
         </div>
         <div class="col-4"></div>
         <div class="col-4">
             <h6>{{ multilang['test_right'].replace(' I ',' <span style="font-size:200%">I</span> ')|safe }}</h6>
-            <h2 id="catg_desc_I" class="text-{{ 'success' if step==1 or step==3 else 'primary' }}">{{ res['round_desc'][1] }}</h2>
+            {% if '-' in res['round_desc'][1] %}
+                <span class="d-none" id="catg_desc_I">{{ res['round_desc'][1] }}</span>
+                <h2 id="catg_desc_I_1" class="text-primary }}">{{ res['round_desc'][1].split('-')[0] }}</h2>
+                <h2 id="" class="mx-4">or</h2>
+                <h2 id="catg_desc_I_2" class="text-success">{{ res['round_desc'][1].split('-')[1] }}</h2>
+            {% else %}
+                <h2 id="catg_desc_I" class="text-{{ 'primary' if step==2 else 'success' }}">{{ res['round_desc'][1] }}</h2>
+            {% endif %}
             <input type="hidden" id="catg_id_I" value="{{ res['round'][1] }}">
         </div>
     </div>
     <div id='step_start' class="row mb-4">
         <div class="col text-center">
             <br/>
-            <h5 class="">Press the <b>E</b> key for the items that belong to the category <span class="text-{{ 'success' if step==1 or step==3 else 'primary' }}">{{ res['round_desc'][0] }}</span></h5>
-            <h5 class="">Press the <b>I</b> key for the items that belong to the category <span class="text-{{ 'success' if step==1 or step==3 else 'primary' }}">{{ res['round_desc'][1] }}</span></h5>
+            <h5 class="">
+                <span style="padding-right:5px">Press the <b>E</b> key for the items that belong to the category</span>
+                {% if '-' in res['round_desc'][0]  %}
+                    <span class="text-primary">{{ res['round_desc'][0].split('-')[0] }}</span>
+                    <span>-</span>
+                    <span class="text-success">{{ res['round_desc'][0].split('-')[1] }}</span>
+                {% else %}
+                    <span class="text-{{ 'primary' if step==2 else 'succeess'  }}">{{ res['round_desc'][0] }}</span>
+                {% endif %}
+            </h5>
+            <h5 class="">
+                <span style="padding-right:5px">Press the <b>I</b> key for the items that belong to the category</span>
+                {% if '-' in res['round_desc'][1]  %}
+                    <span class="text-primary">{{ res['round_desc'][1].split('-')[0] }}</span>
+                    <span>-</span>
+                    <span class="text-success">{{ res['round_desc'][1].split('-')[1] }}</span>
+                {% else %}
+                    <span class="text-{{ 'primary' if step==2 else 'succeess' }}">{{ res['round_desc'][1] }}</span>
+                {% endif %}
+            </h5>
             <br/>
             <h5 class="">Press the <b>Space Bar</b> when you are ready to start.</h5>
         </div>
@@ -37,8 +69,8 @@
     </div>
     {% for itemId in res['item_odr'] %}
         <div class="text-center item_div d-none" id="item_div_{{ loop.index }}">
-            <input hidden id="item_{{ itemId }}_answer" value="{{ 'E' if res.round[0]==res.item_list[itemId][0] else 'I' }}">
-            <h1 id="item_{{ itemId }}" class="item text-{{ 'success' if step==1 or step==3 else 'primary' }}" style="opacity: 80%;">{{ res.item_list[itemId][2] }}</h1>
+            <input hidden id="item_{{ itemId }}_answer" value="{{ 'E' if res.item_list[itemId][0] in res.round[0] else 'I' }}">
+            <h1 id="item_{{ itemId }}" class="item text-{{ 'primary' if res.item_list[itemId][0] in ['1','2'] else 'success' }}" style="opacity: 80%;">{{ res.item_list[itemId][2] }}</h1>
             <!--<h1 id="item_{{ itemId }}_true" class="d-none"><i class="bi-check-lg"></i></h1>-->
             <h1 id="item_{{ itemId }}_false" class="d-none"><i class="bi-x-lg text-danger"></i></h1>
         </div>

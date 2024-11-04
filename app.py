@@ -8,14 +8,15 @@ import uuid
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
 
+### the order is based on the initial table
 rounds_test = [
-    ['1', '2', 3],
     ['3', '4', 3],
-    #[3-1, 4-2, 3],
-    #[3-1, 4-2, 3],
-    ['2', '1', 3]
-    #[3-2, 4-1, 3],
-    #[3-2, 4-1, 3]
+    ['1', '2', 3],
+    ['1-3', '2-4', 3],
+    ['1-3', '2-4', 3],
+    ['4', '3', 3],
+    ['1-4', '2-3', 3],
+    ['1-4', '2-3', 3]
 ]
 
 dbConn = './static/data/analysis.db'
@@ -172,7 +173,7 @@ def test(step=0,lang_code='EN'):
             else:
                 test_id = session['test_id'] if session!=None and 'test_id' in session else uuid.uuid4()
             res = random_set(iatID,step)
-            pagename = 'test_%s' % res['view_type']
+            pagename = 'test_1'
         print(res)    
         return render_template('%s.html' % pagename,pagename=pagename,lang_code=lang_code,multilang=multilang(lang_code),username=username,remoteAddr=request.remote_addr,iat_id=iatID,iat_desc=iatDesc,test_id=test_id,step=step,round_tot=len(rounds_test),res=res)
     ### POST
@@ -274,6 +275,7 @@ def multilang(langCode):
 def random_set(iatID,step):
     ### randomization plan, 1st catg, 2nd catg, total items to show
     i = int(step)-1
+    print(i)
     ###
     conn = sqlite3.connect(dbConn)
     cur = conn.cursor()
@@ -292,7 +294,12 @@ def random_set(iatID,step):
     itemList = {}
     itemOdr = []
     for j in [0,1]:
-        sql = "SELECT a.item_id,a.catg_id,a.item_type,a.item_desc FROM z_test_catg_item a WHERE 1=1 AND a.iat_id=%s AND a.catg_id=%s ORDER BY a.item_odr " % (iatID,round[j])
+        sql = f"SELECT a.item_id,a.catg_id,a.item_type,a.item_desc FROM z_test_catg_item a WHERE 1=1 AND a.iat_id={iatID} "
+        if '-' in round[j]:
+            sql += f"AND a.catg_id IN ({','.join(round[j].split('-'))}) "
+        else:
+            sql += f"AND a.catg_id={round[j]} "
+        sql += "ORDER BY a.item_odr "
         #print(sql)
         cur.execute(sql)
         data = cur.fetchall()
@@ -304,11 +311,17 @@ def random_set(iatID,step):
     #print('itemOdr',itemOdr)
     res = {}
     res['round'] = round
-    res['round_desc'] = [iatCatgMap[round[0]],iatCatgMap[round[1]]]
+    res['round_desc'] = []
+    for j in [0,1]:
+        if '-' in round[j]:
+            [ja,jb] = round[j].split('-')
+            res['round_desc'].append(f"{iatCatgMap[ja]}-{iatCatgMap[jb]}")
+        else:
+            res['round_desc'].append(iatCatgMap[round[j]])
     res['item_list'] = itemList
     res['item_odr'] = itemOdr[0:round[-1]]
-    res['view_type'] = '1' if '-' not in round[0] and '-' not in round[1] else '2'
-    #print(json.dumps(res))
+    #res['view_type'] = '1' if '-' not in round[0] and '-' not in round[1] else '2'
+    print(json.dumps(res))
     return res
 
 if __name__ == '__main__':
