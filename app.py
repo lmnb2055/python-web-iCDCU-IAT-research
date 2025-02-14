@@ -8,6 +8,11 @@ import uuid
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
 
+### {variable} = {terms in the paper}
+### round = block
+###
+### 1: Office, 2: Home, 3: Male, 4: Female
+
 ### the order is based on the initial table
 rounds_test = [
     ['3', '4', 3],
@@ -24,13 +29,11 @@ dbConn = './static/data/analysis.db'
 # Login route
 @app.route('/login', methods=['GET', 'POST'])
 @app.route('/login/<lang_code>', methods=['GET', 'POST'])
-def login(lang_code=None):
+def login(lang_code='EN'):
     if request.method == 'GET':
         if session!=None and session.get('username'):
             return redirect(url_for('index',lang_code=lang_code))
         else:
-            if not lang_code:
-                lang_code = users[username][1]
             return render_template('login.html',pagename='login',lang_code=lang_code,multilang=multilang(lang_code))
     elif request.method == 'POST':
         username = request.form['username'].upper()

@@ -15,9 +15,9 @@
             <span class="d-none" id="catg_desc_E">{{ res['round_desc'][0] }}</span>
                 <h2 id="catg_desc_E_1" class="text-primary }}">{{ res['round_desc'][0].split('-')[0] }}</h2>
                 <h2 id="" class="mx-4">or</h2>
-                <h2 id="catg_desc_E_2" class="text-success">{{ res['round_desc'][0].split('-')[1] }}</h2>
+                <h2 id="catg_desc_E_2" class="text-lime">{{ res['round_desc'][0].split('-')[1] }}</h2>
             {% else %}
-                <h2 id="catg_desc_E" class="text-{{ 'primary' if step==2 else 'success' }}">{{ res['round_desc'][0] }}</h2>
+                <h2 id="catg_desc_E" class="text-{{ 'primary' if step==2 else 'lime' }}">{{ res['round_desc'][0] }}</h2>
             {% endif %}
             <input type="hidden" id="catg_id_E" value="{{ res['round'][0] }}">
         </div>
@@ -28,9 +28,9 @@
                 <span class="d-none" id="catg_desc_I">{{ res['round_desc'][1] }}</span>
                 <h2 id="catg_desc_I_1" class="text-primary }}">{{ res['round_desc'][1].split('-')[0] }}</h2>
                 <h2 id="" class="mx-4">or</h2>
-                <h2 id="catg_desc_I_2" class="text-success">{{ res['round_desc'][1].split('-')[1] }}</h2>
+                <h2 id="catg_desc_I_2" class="text-lime">{{ res['round_desc'][1].split('-')[1] }}</h2>
             {% else %}
-                <h2 id="catg_desc_I" class="text-{{ 'primary' if step==2 else 'success' }}">{{ res['round_desc'][1] }}</h2>
+                <h2 id="catg_desc_I" class="text-{{ 'primary' if step==2 else 'lime' }}">{{ res['round_desc'][1] }}</h2>
             {% endif %}
             <input type="hidden" id="catg_id_I" value="{{ res['round'][1] }}">
         </div>
